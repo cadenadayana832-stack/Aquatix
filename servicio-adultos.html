@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natación Para Adultos Desde Cero | Aquatix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">Aquatix</div>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="index.html#sobre-nosotros">Sobre Nosotros</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+            <li><a href="login.html" class="nav-btn-login">Iniciar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <header class="servicio-detalle-hero">
+        <span class="servicio-tag servicio-tag-adultos">Servicios Para Adultos</span>
+        <h1>Natación Para Adultos Desde Cero</h1>
+        <div class="servicio-meta">
+            <div class="servicio-meta-item"><span>Edad</span><strong>Sin límite</strong></div>
+            <div class="servicio-meta-item"><span>Duración</span><strong>45 minutos</strong></div>
+            <div class="servicio-meta-item"><span>Dificultad</span><strong>Inicial</strong></div>
+        </div>
+    </header>
+
+    <nav class="tabs-servicio section-container" style="padding-top: 1.5rem; padding-bottom: 0;">
+        <a href="#acerca" class="active">Acerca del curso</a>
+        <a href="#estructura">Estructura del Curso</a>
+    </nav>
+
+    <section class="section-container" style="padding-top: 0;">
+        <div class="servicio-detalle-layout">
+
+            <div>
+                <h2 id="acerca" style="text-align:left; font-size: 1.6rem;">Acerca del Curso</h2>
+                <p style="margin-bottom: 1rem; line-height: 1.8;">Este curso está pensado para personas adultas que nunca aprendieron a nadar. No importa si tienes miedo al agua o ninguna experiencia previa: nuestra metodología te ayudará a ganar confianza y a nadar con seguridad.</p>
+                <p style="margin-bottom: 1rem; line-height: 1.8;">Aprender a nadar en la edad adulta sí es posible, siempre que la enseñanza se adapte a las necesidades, el ritmo y los objetivos de cada persona. Por eso, cada clase se personaliza según el nivel y las metas de quien la toma.</p>
+                <p style="line-height: 1.8;">No existe un límite de edad para empezar: solo se necesitan ganas de aprender y un instructor que te acompañe paso a paso.</p>
+
+                <div class="ficha-tecnica" id="estructura">
+                    <h3>Estructura del Programa</h3>
+                    <ul>
+                        <li><span>Período</span><span>Todo el año</span></li>
+                        <li><span>Edad</span><span>Cualquier joven o adulto, sin límite de edad</span></li>
+                        <li><span>Sesiones</span><span>Mínimo 2, máximo 3 por semana</span></li>
+                        <li><span>Horario</span><span>Lunes a Viernes / Sábado y Domingo</span></li>
+                        <li><span>Tiempo de clase</span><span>45 minutos</span></li>
+                        <li><span>Planes</span><span>Trimestral, Semestral, Anual</span></li>
+                        <li><span>Aprendizaje de estilos</span><span>Mariposa, espalda, pecho y libre</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="reserva-card">
+                <div class="reserva-card-header">
+                    <span class="reserva-icon">📋</span>
+                    <h3>Toma una clase evaluativa</h3>
+                    <p>Llena el formulario y reserva una espectacular clase con nosotros.</p>
+                </div>
+
+                <form class="reserva-form" id="formReserva" data-servicio="adultos">
+                    <fieldset>
+                        <legend>Tus datos</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre <span class="required-mark">*</span></label>
+                                <input type="text" name="nombre_alumno" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Apellido <span class="required-mark">*</span></label>
+                                <input type="text" name="apellido_alumno" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Edad <span class="required-mark">*</span></label>
+                                <input type="number" name="edad" min="13" max="99" required placeholder="En años">
+                            </div>
+                            <div class="form-group">
+                                <label>Celular <span class="required-mark">*</span></label>
+                                <input type="tel" name="celular" required placeholder="09XXXXXXXX">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email <span class="required-mark">*</span></label>
+                            <input type="email" name="correo" required>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Sucursal</legend>
+                        <div class="form-group">
+                            <label>¿A cuál sucursal te gustaría asistir? <span class="required-mark">*</span></label>
+                            <select name="sucursal" id="selectSucursal" required>
+                                <option value="">Selecciona una sucursal</option>
+                                <option value="San Rafael">San Rafael</option>
+                                <option value="Cumbayá">Cumbayá</option>
+                                <option value="San Bartolo">San Bartolo</option>
+                                <option value="Calderón">Calderón</option>
+                                <option value="El Bosque">El Bosque</option>
+                                <option value="Monteserrín">Monteserrín</option>
+                            </select>
+                            <p class="reserva-hint">Contamos con 6 sucursales, escoge la más cercana para recibir tu clase evaluativa.</p>
+                        </div>
+                    </fieldset>
+
+                    <fieldset id="horarioContainer">
+                        <legend>Horario disponible</legend>
+                    </fieldset>
+
+                    <div class="form-group">
+                        <label>¿Tienes alguna pregunta? Escríbela aquí</label>
+                        <textarea name="comentario" rows="3"></textarea>
+                    </div>
+
+                    <fieldset id="pagoFieldset">
+                        <legend>Costo de la clase evaluativa</legend>
+                        <div class="metodo-pago-opciones">
+                            <label class="metodo-pago-card">
+                                <input type="radio" name="metodo_pago" value="instalaciones" required>
+                                <div>
+                                    <strong>Pagar en instalaciones</strong>
+                                    <span class="precio-tachado">2.99</span>
+                                </div>
+                            </label>
+                            <label class="metodo-pago-card destacado">
+                                <input type="radio" name="metodo_pago" value="transferencia" required>
+                                <div>
+                                    <strong>Pagar por transferencia</strong>
+                                    <span class="precio-final">.99</span>
+                                    <small>Precio con descuento</small>
+                                </div>
+                            </label>
+                        </div>
+                        <p class="total-a-pagar" id="totalAPagar"></p>
+                    </fieldset>
+
+                    <button type="submit" class="btn-submit">Confirmar y pagar</button>
+                    <p id="reservaMsg" class="form-msg"></p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Aquatix - Centro Acuático. Todos los derechos reservados. | Diseñado en Visual Studio</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="reserva-servicio.js"></script>
+</body>
+</html>

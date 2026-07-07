@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Servicios | Aquatix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">Aquatix</div>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="index.html#sobre-nosotros">Sobre Nosotros</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+            <li><a href="login.html" class="nav-btn-login">Iniciar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero-section admin-hero">
+        <div class="hero-content">
+            <h1>Nuestros Servicios</h1>
+            <p>Elige la categoría que te interesa y conoce el programa ideal para ti o tu hijo.</p>
+        </div>
+    </header>
+
+    <section class="section-container">
+        <div class="filtros-servicios">
+            <button class="filtro-btn active" data-categoria="todos">Todo</button>
+            <button class="filtro-btn" data-categoria="ninos">Servicios Para Niños</button>
+            <button class="filtro-btn" data-categoria="adultos">Servicios Para Adultos</button>
+        </div>
+
+        <div class="grid-servicios-cards" id="gridServicios">
+
+            <a href="servicio-estimulacion.html" class="servicio-card" data-categoria="ninos">
+                <div class="servicio-card-img servicio-img-estimulacion"></div>
+                <div class="servicio-card-body">
+                    <span class="servicio-tag">Servicios Para Niños</span>
+                    <h3>Estimulación Acuática Infantil</h3>
+                    <p class="servicio-nivel">5 meses a 3 años</p>
+                </div>
+            </a>
+
+            <a href="servicio-formativa.html" class="servicio-card" data-categoria="ninos">
+                <div class="servicio-card-img servicio-img-formativa"></div>
+                <div class="servicio-card-body">
+                    <span class="servicio-tag">Servicios Para Niños</span>
+                    <h3>Natación Formativa Para Niños</h3>
+                    <p class="servicio-nivel">6 a 12 años</p>
+                </div>
+            </a>
+
+            <a href="servicio-recreativa.html" class="servicio-card" data-categoria="ninos">
+                <div class="servicio-card-img servicio-img-recreativa"></div>
+                <div class="servicio-card-body">
+                    <span class="servicio-tag">Servicios Para Niños</span>
+                    <h3>Natación Recreativa Para Niños</h3>
+                    <p class="servicio-nivel">3 a 5 años</p>
+                </div>
+            </a>
+
+            <a href="servicio-adultos.html" class="servicio-card" data-categoria="adultos">
+                <div class="servicio-card-img servicio-img-adultos"></div>
+                <div class="servicio-card-body">
+                    <span class="servicio-tag servicio-tag-adultos">Servicios Para Adultos</span>
+                    <h3>Natación Para Adultos Desde Cero</h3>
+                    <p class="servicio-nivel">Sin límite de edad</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Aquatix - Centro Acuático. Todos los derechos reservados. | Diseñado en Visual Studio</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Lee ?categoria= de la URL y aplica el filtro correspondiente al cargar
+        function aplicarFiltro(categoria) {
+            document.querySelectorAll('.servicio-card').forEach(card => {
+                card.style.display = (categoria === 'todos' || card.dataset.categoria === categoria) ? '' : 'none';
+            });
+            document.querySelectorAll('.filtro-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.categoria === categoria);
+            });
+        }
+
+        document.querySelectorAll('.filtro-btn').forEach(btn => {
+            btn.addEventListener('click', () => aplicarFiltro(btn.dataset.categoria));
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const categoriaInicial = params.get('categoria') || 'todos';
+        aplicarFiltro(categoriaInicial);
+    </script>
+</body>
+</html>
