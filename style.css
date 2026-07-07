@@ -1,0 +1,1225 @@
+/* --- ESTILOS GENERALES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f5fcff;
+    color: #0a3d62;
+    padding-top: 70px;
+}
+
+/* --- NAVBAR (MENÚ) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0a3d62; /* Azul piscina profundo */
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-logo {
+    color: #fff;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+}
+
+.nav-menu li {
+    margin-left: 2rem;
+}
+
+.nav-menu a {
+    color: #d6f3fc;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #ffc93c; /* Acento sol al pasar el mouse */
+}
+
+/* Botón Hamburguesa */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-toggle .bar {
+    height: 3px;
+    width: 100%;
+    background-color: #fff;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* --- SECCIONES DE CONTENIDO --- */
+.section-container {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.bg-alt {
+    background-color: #e8f9fd;
+    max-width: 100%;
+    padding: 5rem 2rem;
+}
+
+.bg-alt .about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 3rem;
+    color: #0a3d62;
+}
+
+/* --- HERO (INICIO) --- */
+.hero-section {
+    background: linear-gradient(135deg, #0a3d62 0%, #1184b8 60%, #3dd2f0 100%);
+    color: white;
+    padding: 8rem 2rem 6rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Firma visual: ola animada al borde inferior del hero, propia de Aquatix */
+.hero-wave {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: block;
+}
+.hero-wave path {
+    fill: var(--aq-fondo);
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 2.5rem auto;
+    color: #e6f9ff;
+}
+
+.btn-primary {
+    background-color: var(--aq-sol);
+    color: #0a3d62;
+    padding: 0.85rem 2.2rem;
+    text-decoration: none;
+    font-weight: 800;
+    border-radius: 999px;
+    transition: transform 0.2s, background 0.3s;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background-color: #ffb800;
+    transform: translateY(-2px);
+}
+
+/* --- TARJETAS DE SERVICIOS (GRID) --- */
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: white;
+    padding: 2.5rem 2rem;
+    border-radius: var(--aq-radio);
+    box-shadow: var(--aq-sombra);
+    text-align: center;
+    border-top: 5px solid var(--aq-coral);
+}
+
+.card h3 {
+    margin-bottom: 1rem;
+    color: var(--aq-azul-oscuro);
+}
+
+.grid-servicios-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 768px) {
+    .grid-servicios-3 { grid-template-columns: 1fr; }
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-link:hover {
+    transform: translateY(-6px) rotate(-0.5deg);
+    box-shadow: 0 14px 24px -6px rgba(10, 61, 98, 0.22);
+}
+.card-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.8rem;
+}
+.contacto-form {
+    background: white;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    border-radius: var(--aq-radio);
+    box-shadow: var(--aq-sombra);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #bdeefc;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.btn-submit {
+    background-color: var(--aq-coral);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: var(--aq-coral-oscuro);
+    transform: translateY(-1px);
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: var(--aq-azul-oscuro);
+    color: #bdeefc;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+}
+
+/* --- RESPONSIVE (MÓVIL) --- */
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        background-color: var(--aq-azul-oscuro);
+        text-align: center;
+        padding: 2rem 0;
+        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+    }
+
+    .nav-menu li {
+        margin: 1.5rem 0;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+}
+/* --- BOTÓN LOGIN EN NAVBAR --- */
+.nav-btn-login {
+    background-color: var(--aq-sol);
+    color: #0a3d62 !important;
+    padding: 0.4rem 1.1rem;
+    border-radius: 20px;
+    font-weight: 800 !important;
+    transition: background 0.3s !important;
+}
+.nav-btn-login:hover {
+    background-color: #ffb800;
+    color: #0a3d62 !important;
+}
+
+/* --- PÁGINAS AUTH (LOGIN / REGISTRO) --- */
+.auth-wrapper {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0fdfa;
+    padding: 40px 20px;
+}
+.auth-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 440px;
+    border-top: 4px solid #3dd2f0;
+}
+.auth-card h2 {
+    text-align: center;
+    color: #1184b8;
+    margin-bottom: 0.4rem;
+    font-size: 1.8rem;
+}
+.auth-subtitulo {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 1.8rem;
+    font-size: 0.95rem;
+}
+.auth-card .form-group { margin-bottom: 1.2rem; }
+.auth-card label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+    color: #1e293b;
+    font-size: 0.9rem;
+}
+.auth-card input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #bdeefc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border 0.2s;
+}
+.auth-card input:focus { outline: none; border-color: #1184b8; }
+.btn-auth {
+    background-color: #1184b8;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-top: 0.5rem;
+}
+.btn-auth:hover { background-color: #0a3d62; }
+.auth-link {
+    text-align: center;
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+.auth-link a { color: #1184b8; text-decoration: none; font-weight: bold; }
+.auth-link a:hover { text-decoration: underline; }
+.auth-msg {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 1rem;
+    padding: 0.6rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+.auth-msg.error { color: #991b1b; background: #fef2f2; }
+.auth-msg.exito { color: #166534; background: #f0fdf4; }
+
+
+/* ===== VALIDACIÓN DE CONTRASEÑA ===== */
+.password-rules {
+    list-style: none;
+    padding: 0.5rem 0 0 0;
+    margin: 0;
+    font-size: 0.82rem;
+}
+.password-rules li { margin-bottom: 3px; color: #e74c3c; }
+
+.password-strength { margin-top: 0.5rem; }
+.strength-track {
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 4px;
+    transition: width 0.3s, background 0.3s;
+}
+#strengthLabel { font-size: 0.78rem; font-weight: 600; }
+
+.match-msg { font-size: 0.82rem; display: block; margin-top: 4px; }
+
+/* ===== NOSOTROS / EQUIPO ===== */
+.hero-nosotros {
+    background: linear-gradient(135deg, #1184b8 0%, #0a3d62 100%);
+    min-height: 280px;
+}
+.card-team { text-align: center; }
+.team-avatar { font-size: 3rem; margin-bottom: 0.5rem; }
+.team-role { color: #1184b8; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.4rem; }
+
+/* ===== LOG TABLE ===== */
+.log-wrapper { overflow-x: auto; }
+.log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.log-table th, .log-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+}
+.log-table th { background: #1184b8; color: #fff; }
+.log-table tr:hover { background: #f0f8ff; }
+.log-ok  td { border-left: 3px solid #2ecc71; }
+.log-fail td { border-left: 3px solid #e74c3c; }
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+.badge-exitoso { background: #d4edda; color: #155724; }
+.badge-fallido { background: #f8d7da; color: #721c24; }
+
+/* ===== TOGGLE MOSTRAR/OCULTAR CONTRASEÑA ===== */
+.password-wrapper { position: relative; display: flex; align-items: center; }
+.password-wrapper input { padding-right: 2.6rem; }
+.toggle-pass {
+    position: absolute;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0.3rem;
+    color: #64748b;
+}
+.toggle-pass:hover { color: #1184b8; }
+
+/* ===== NAV EXTRAS (admin / saludo) ===== */
+.nav-tag {
+    font-size: 0.7rem;
+    background: #3dd2f0;
+    color: #0a3d62;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    margin-left: 0.4rem;
+    font-weight: bold;
+    vertical-align: middle;
+}
+.nav-saludo {
+    color: #e8f9fd;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+/* ===== HERO MÁS COMPACTO PARA PANELES INTERNOS ===== */
+.admin-hero { padding: 4rem 2rem; }
+.admin-hero h1 { font-size: 2.2rem; }
+
+/* ===== TABS ===== */
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #e8f9fd;
+    margin-bottom: 2rem;
+}
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 0.8rem 1.4rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+.tab-btn:hover { color: #1184b8; }
+.tab-btn.active { color: #1184b8; border-bottom-color: #1184b8; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ===== FORMULARIOS EN LÍNEA (admin) ===== */
+.inline-form {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    align-items: center;
+    background: white;
+    padding: 1.2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    margin-bottom: 1rem;
+}
+.inline-form input,
+.inline-form select {
+    flex: 1;
+    min-width: 140px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #bdeefc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+.inline-form-wrap { flex-wrap: wrap; }
+.btn-inline { width: auto; flex: none; white-space: nowrap; }
+
+.form-msg {
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-height: 1.4rem;
+    margin-bottom: 0.8rem;
+}
+.form-msg.error { color: #991b1b; }
+.form-msg.exito { color: #166534; }
+
+/* ===== TABLAS DE DATOS (admin / reservas) ===== */
+.table-wrapper { overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.data-table th, .data-table td { padding: 0.8rem 1rem; border-bottom: 1px solid #e0e0e0; text-align: left; }
+.data-table th { background: #0a3d62; color: #fff; }
+.data-table tr:hover { background: #f0f8ff; }
+
+.btn-mini {
+    background: #e8f9fd;
+    color: #1184b8;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 0.3rem;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+.btn-mini:hover { background: #bdeefc; }
+.btn-mini.btn-danger { background: #fef2f2; color: #991b1b; }
+.btn-mini.btn-danger:hover { background: #fee2e2; }
+.btn-mini.btn-ok { background: #3dd2f0; color: #0a3d62; }
+.btn-mini.btn-ok:hover { background: #1184b8; color: #fff; }
+.btn-mini:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.badge-activo, .badge-confirmada { background: #d4edda; color: #155724; }
+.badge-inactivo, .badge-cancelada { background: #f8d7da; color: #721c24; }
+
+@media (max-width: 768px) {
+    .inline-form input, .inline-form select { min-width: 100%; }
+}
+
+/* ===== PÁGINA DE SERVICIOS (LISTADO) ===== */
+.filtros-servicios {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+.filtro-btn {
+    background: white;
+    border: 2px solid #bdeefc;
+    color: var(--aq-azul);
+    padding: 0.6rem 1.3rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.filtro-btn:hover { background: #e8f9fd; }
+.filtro-btn.active { background: var(--aq-coral); color: white; border-color: var(--aq-coral); }
+
+.grid-servicios-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.8rem;
+}
+
+.servicio-card {
+    background: white;
+    border-radius: var(--aq-radio);
+    overflow: hidden;
+    box-shadow: var(--aq-sombra);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.servicio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 24px -6px rgba(10, 61, 98, 0.22);
+}
+.servicio-card-img {
+    height: 160px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--aq-azul-oscuro);
+}
+.servicio-img-estimulacion { background-image: linear-gradient(135deg, #3dd2f0, #1184b8); }
+.servicio-img-formativa    { background-image: linear-gradient(135deg, #ff8a65, #ff6b5c); }
+.servicio-img-recreativa   { background-image: linear-gradient(135deg, #a8e62f, #4cb944); }
+.servicio-img-adultos      { background-image: linear-gradient(135deg, #0a3d62, #021c30); }
+
+.servicio-card-body { padding: 1.2rem 1.3rem 1.5rem; }
+.servicio-tag {
+    display: inline-block;
+    background: #e8f9fd;
+    color: var(--aq-azul);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.7rem;
+}
+.servicio-tag-adultos { background: var(--aq-azul-oscuro); color: #d6f3fc; }
+.servicio-card-body h3 { color: var(--aq-azul-oscuro); margin-bottom: 0.4rem; font-size: 1.15rem; }
+.servicio-nivel { color: #64748b; font-size: 0.9rem; }
+
+/* ===== PÁGINA DE DETALLE DE SERVICIO ===== */
+.servicio-detalle-hero {
+    background: linear-gradient(135deg, #0a3d62 0%, #1184b8 100%);
+    color: white;
+    padding: 3.5rem 2rem 2.5rem;
+}
+.servicio-detalle-hero .servicio-tag { margin-bottom: 1rem; }
+.servicio-detalle-hero h1 { font-size: 2.3rem; margin-bottom: 1rem; }
+.servicio-meta { display: flex; gap: 2.5rem; }
+.servicio-meta-item { font-size: 0.85rem; }
+.servicio-meta-item span { display: block; color: #bdeefc; margin-bottom: 0.2rem; }
+.servicio-meta-item strong { font-size: 1.05rem; }
+
+.servicio-detalle-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .servicio-detalle-layout { grid-template-columns: 1fr; }
+}
+
+.ficha-tecnica {
+    background: white;
+    border-radius: var(--aq-radio);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    box-shadow: var(--aq-sombra);
+}
+.ficha-tecnica h3 { color: var(--aq-azul); margin-bottom: 1rem; font-size: 1.2rem; }
+.ficha-tecnica ul { list-style: none; }
+.ficha-tecnica li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.92rem;
+}
+.ficha-tecnica li:last-child { border-bottom: none; }
+.ficha-tecnica li span:first-child { color: #64748b; }
+.ficha-tecnica li span:last-child { font-weight: 700; text-align: right; color: var(--aq-azul-oscuro); }
+
+/* ===== FORMULARIO DE RESERVA (sticky card) ===== */
+.reserva-card {
+    background: white;
+    border-radius: var(--aq-radio);
+    padding: 1.8rem;
+    box-shadow: var(--aq-sombra);
+    position: sticky;
+    top: 90px;
+    border-top: 5px solid var(--aq-coral);
+}
+.reserva-card-header { text-align: center; margin-bottom: 1.4rem; }
+.reserva-card-header .reserva-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+.reserva-card-header h3 { color: var(--aq-azul-oscuro); font-size: 1.2rem; margin-bottom: 0.4rem; }
+.reserva-card-header p { color: #64748b; font-size: 0.88rem; }
+
+.reserva-form fieldset {
+    border: none;
+    margin-bottom: 1.2rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid #e2e8f0;
+}
+.reserva-form fieldset:first-of-type { border-top: none; padding-top: 0; }
+.reserva-form legend {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--aq-azul);
+    margin-bottom: 0.7rem;
+    padding: 0;
+}
+.reserva-form .form-row { display: flex; gap: 0.7rem; }
+.reserva-form .form-row .form-group { flex: 1; }
+.reserva-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #0a3d62;
+}
+.reserva-form input, .reserva-form select, .reserva-form textarea {
+    width: 100%;
+    padding: 0.6rem 0.7rem;
+    border: 2px solid #bdeefc;
+    border-radius: 10px;
+    font-size: 0.92rem;
+}
+.reserva-form input:focus, .reserva-form select:focus, .reserva-form textarea:focus {
+    outline: none;
+    border-color: var(--aq-azul);
+}
+.required-mark { color: var(--aq-coral-oscuro); }
+
+.checkbox-group, .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.checkbox-item, .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+.checkbox-item input, .radio-item input { width: auto; }
+
+.reserva-hint {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 0.4rem;
+    margin-bottom: 0.6rem;
+}
+
+#horarioContainer { display: none; }
+#horarioContainer.visible { display: block; }
+.horario-loading { font-size: 0.85rem; color: #64748b; padding: 0.5rem 0; }
+
+.tabs-servicio {
+    display: flex;
+    gap: 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+}
+.tabs-servicio a {
+    padding: 0.9rem 0;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+}
+.tabs-servicio a.active { color: var(--aq-coral); border-bottom-color: var(--aq-coral); }
+
+/* ============================================================
+   MEJORAS DE DISEÑO v4 — Dashboard + identidad visual
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Paleta propia de Aquatix: azul piscina + coral + lima,
+       pensada para un público de niños y familias (no el celeste
+       genérico de plantilla). */
+    --aq-azul-oscuro: #0a3d62;
+    --aq-azul: #1184b8;
+    --aq-celeste: #3dd2f0;
+    --aq-fondo: #f5fcff;
+    --aq-coral: #ff6b5c;
+    --aq-coral-oscuro: #e8503f;
+    --aq-lima: #a8e62f;
+    --aq-sol: #ffc93c;
+    --aq-morado: #a855f7;
+    --aq-rosa: #ec4899;
+    --aq-rojo: #ef4444;
+    --aq-verde: #22c55e;
+    --aq-naranja: #f59e0b;
+    --aq-sombra: 0 6px 16px -4px rgba(10, 61, 98, 0.18);
+    --aq-radio: 20px;
+}
+
+h1, h2, h3, .nav-logo, .kpi-valor, .reserva-card-header h3, .chart-card h3 {
+    font-family: 'Baloo 2', 'Segoe UI', sans-serif;
+}
+
+/* Tarjetas con un poco más de presencia visual en toda la plataforma */
+.table-wrapper, .inline-form, .reserva-card, .chart-card, .kpi-card {
+    box-shadow: var(--aq-sombra);
+    border-radius: var(--aq-radio);
+}
+
+.data-table th {
+    background: var(--aq-azul-oscuro);
+}
+
+/* ----- KPI cards ----- */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.kpi-card {
+    background: #fff;
+    border-radius: var(--aq-radio);
+    padding: 1.3rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    border-left: 5px solid var(--aq-azul);
+    transition: transform 0.15s ease;
+}
+.kpi-card:hover { transform: translateY(-2px); }
+
+.kpi-blue   { border-left-color: var(--aq-azul); }
+.kpi-green  { border-left-color: var(--aq-verde); }
+.kpi-orange { border-left-color: var(--aq-naranja); }
+.kpi-teal   { border-left-color: var(--aq-celeste); }
+.kpi-purple { border-left-color: var(--aq-morado); }
+.kpi-pink   { border-left-color: var(--aq-rosa); }
+
+.kpi-icon { font-size: 1.8rem; line-height: 1; }
+
+.kpi-valor {
+    display: block;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--aq-azul-oscuro);
+    line-height: 1.1;
+}
+.kpi-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: 0.2rem;
+}
+
+/* ----- Charts grid ----- */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.3rem;
+}
+
+.chart-card {
+    background: #fff;
+    padding: 1.3rem 1.4rem 1.6rem;
+}
+
+.chart-card h3 {
+    font-size: 1.05rem;
+    color: var(--aq-azul-oscuro);
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.chart-card canvas { max-height: 260px; }
+
+/* ----- Barra de ocupación ----- */
+.barra-ocupacion {
+    width: 140px;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+}
+.barra-ocupacion-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--aq-celeste), var(--aq-azul));
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============================================================
+   CALENDARIO DE FECHAS REALES (clase evaluativa)
+   ============================================================ */
+.calendario-wrap {
+    background: #f5fcff;
+    border: 2px solid #d6f3fc;
+    border-radius: 14px;
+    padding: 1rem 1.1rem 1.2rem;
+}
+
+.calendario-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+}
+
+.calendario-mes {
+    font-weight: 700;
+    color: var(--aq-azul-oscuro);
+    font-size: 0.98rem;
+    text-transform: capitalize;
+}
+
+.calendario-nav {
+    background: white;
+    border: 2px solid #bdeefc;
+    color: var(--aq-azul);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: background 0.2s, transform 0.15s;
+}
+.calendario-nav:hover { background: #e8f9fd; }
+.calendario-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.calendario-dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 0.4rem;
+}
+
+.calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendario-dia {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    color: #0a3d62;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s, transform 0.1s, color 0.15s;
+}
+.calendario-dia.vacio { visibility: hidden; cursor: default; }
+.calendario-dia.sin-clase {
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+.calendario-dia.con-clase {
+    background: #e8f9fd;
+    color: var(--aq-azul-oscuro);
+}
+.calendario-dia.con-clase:hover {
+    background: #bdeefc;
+    transform: scale(1.06);
+}
+.calendario-dia.con-clase::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--aq-coral);
+}
+.calendario-dia.seleccionado {
+    background: var(--aq-coral) !important;
+    color: white !important;
+}
+.calendario-dia.seleccionado::after { background: white; }
+.calendario-dia.hoy { box-shadow: inset 0 0 0 2px var(--aq-sol); }
+
+.calendario-leyenda {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+    color: #64748b;
+    margin-top: 0.7rem;
+}
+.calendario-leyenda .punto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--aq-coral);
+    display: inline-block;
+}
+
+/* Horarios del día elegido, mostrados como chips seleccionables */
+.horas-dia-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+}
+.hora-chip {
+    border: 2px solid #bdeefc;
+    background: white;
+    color: var(--aq-azul-oscuro);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.hora-chip:hover { border-color: var(--aq-azul); }
+.hora-chip.seleccionada {
+    background: var(--aq-azul);
+    border-color: var(--aq-azul);
+    color: white;
+}
+.hora-chip.lleno {
+    color: #94a3b8;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+.hora-chip .cupos-tag {
+    font-weight: 600;
+    opacity: 0.8;
+    margin-left: 0.3rem;
+}
+
+.calendario-vacio-msg {
+    font-size: 0.85rem;
+    color: #64748b;
+    text-align: center;
+    padding: 0.8rem 0.5rem;
+}
+
+/* ============================================================
+   VALIDACIÓN DE EDAD EN VIVO
+   ============================================================ */
+.edad-feedback {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 0.4rem;
+    min-height: 1.1rem;
+    display: none;
+}
+.edad-feedback.show { display: block; }
+.edad-feedback.fuera-rango {
+    color: var(--aq-coral-oscuro);
+}
+.edad-feedback.en-rango {
+    color: #15803d;
+}
+.form-group.input-invalido input,
+.form-group.input-invalido select {
+    border-color: var(--aq-coral-oscuro) !important;
+    background: #fff5f4;
+}
+
+
+/* ============================================================
+   Selección de método de pago (clase evaluativa)
+   ============================================================ */
+.metodo-pago-opciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+}
+@media (max-width: 600px) {
+    .metodo-pago-opciones { grid-template-columns: 1fr; }
+}
+
+.metodo-pago-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+.metodo-pago-card:hover { border-color: #93c5fd; }
+.metodo-pago-card input[type="radio"] { margin-top: 0.2rem; accent-color: #0369a1; }
+.metodo-pago-card div { display: flex; flex-direction: column; }
+.metodo-pago-card strong { font-size: 0.92rem; color: #1e293b; }
+.metodo-pago-card .precio-tachado {
+    text-decoration: line-through;
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+.metodo-pago-card.destacado { border-color: #22c55e; background: #f0fdf4; }
+.metodo-pago-card.destacado:hover { border-color: #16a34a; }
+.metodo-pago-card .precio-final {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #15803d;
+}
+.metodo-pago-card .precio-final + small { color: #16a34a; font-size: 0.75rem; }
+.metodo-pago-card:has(input:checked) {
+    border-color: #0369a1;
+    background: #f0f9ff;
+}
+.metodo-pago-card.destacado:has(input:checked) {
+    border-color: #16a34a;
+    background: #dcfce7;
+}
+
+.total-a-pagar {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #075985;
+    margin-top: 0.9rem;
+}
+
+/* ============================================================
+   Sistema de aprobación de solicitudes + badges de cupo
+   ============================================================ */
+
+/* Badge de notificaciones en la pestaña */
+.badge-notif {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    padding: 0 4px;
+    margin-left: 5px;
+    vertical-align: middle;
+    animation: pulso 1.5s infinite;
+}
+@keyframes pulso {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.15); }
+}
+
+/* Filtros de solicitudes */
+.filtros-solicitudes {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+}
+.filtro-btn {
+    padding: 0.5rem 1.1rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fbff;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.filtro-btn:hover  { border-color: #38bdf8; color: #0369a1; }
+.filtro-btn.active { background: #0369a1; color: #fff; border-color: #0369a1; }
+
+/* Fila pendiente resaltada */
+.fila-pendiente { background: #fffbeb !important; }
+.fila-pendiente:hover { background: #fef3c7 !important; }
+
+/* Botones Aceptar / Rechazar */
+.btn-aprobar, .btn-rechazar {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 0.3rem;
+    transition: opacity 0.15s;
+}
+.btn-aprobar  { background: #dcfce7; color: #166534; }
+.btn-aprobar:hover  { background: #bbf7d0; }
+.btn-rechazar { background: #fef2f2; color: #991b1b; }
+.btn-rechazar:hover { background: #fee2e2; }
+
+/* Badges de cupo */
+.cupo-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.cupo-ok      { background: #dcfce7; color: #166534; }
+.cupo-ultimos { background: #fef3c7; color: #92400e; }
+.cupo-agotado { background: #fef2f2; color: #991b1b; }
+
+/* Badge de estado pendiente */
+.badge-pendiente-st { background: #fef3c7; color: #92400e; }

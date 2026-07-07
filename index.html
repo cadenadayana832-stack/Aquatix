@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquatix - Escuela de Natación</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">Aquatix</div>
+        
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="login.html" class="nav-btn-login">Iniciar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio" class="hero-section">
+        <div class="hero-content">
+            <h1>Somos especialistas en natación infantil</h1>
+            <p>Espacios diseñados para el aprendizaje, la diversión y el bienestar acuático de toda la familia.</p>
+            <a href="servicios.html" class="btn-primary">Ver nuestros cursos</a>
+        </div>
+        <svg class="hero-wave" viewBox="0 0 1200 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,40 C150,80 350,0 600,30 C850,60 1050,0 1200,30 L1200,70 L0,70 Z"></path>
+        </svg>
+    </header>
+
+    <section id="servicios" class="section-container">
+        <h2>Nuestros Cursos</h2>
+        <div class="grid-servicios grid-servicios-3">
+            <a href="servicios.html?categoria=ninos" class="card card-link">
+                <span class="card-icon">🧒</span>
+                <h3>Natación Para Niños</h3>
+                <p>Estimulación, formación y recreación acuática para todas las edades, desde bebés hasta los 12 años.</p>
+            </a>
+            <a href="servicios.html?categoria=adultos" class="card card-link">
+                <span class="card-icon">🏊</span>
+                <h3>Natación Para Adultos</h3>
+                <p>Aprende a nadar desde cero o perfecciona tu técnica, sin importar tu edad ni experiencia previa.</p>
+            </a>
+            <a href="servicio-estimulacion.html" class="card card-link">
+                <span class="card-icon">📋</span>
+                <h3>Clases Evaluativas</h3>
+                <p>Reserva tu primera clase de evaluación para conocer el nivel de natación antes de elegir tu plan.</p>
+            </a>
+        </div>
+    </section>
+
+    <section id="sobre-nosotros" class="section-container bg-alt">
+        <h2>Sobre Aquatix</h2>
+        <div class="about-content">
+            <p><strong>Aquatix</strong> nació como un proyecto personal con el propósito de crear un espacio donde el agua sea sinónimo de salud, aprendizaje y felicidad. Contamos con instructores capacitados para brindar una enseñanza paciente y personalizada.</p>
+            <p>Nuestra misión es fomentar el amor por la natación a cualquier edad, garantizando que cada alumno desarrolle habilidades acuáticas para toda la vida en un ambiente higiénico y seguro.</p>
+        </div>
+    </section>
+
+    <section id="contacto" class="section-container">
+        <h2>Contacto y Horarios</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">¿Listo para dar el primer chapuzón? Déjanos tus datos y te enviaremos los costos e itinerarios.</p>
+        
+        <form class="contacto-form" onsubmit="event.preventDefault(); alert('¡Gracias por escribir a Aquatix! Te contactaremos pronto.');">
+            <div class="form-group">
+                <label for="nombre">Nombre del Representante / Alumno:</label>
+                <input type="text" id="nombre" required placeholder="Escribe tu nombre completo">
+            </div>
+            <div class="form-group">
+                <label for="correo">Correo Electrónico:</label>
+                <input type="email" id="correo" required placeholder="ejemplo@correo.com">
+            </div>
+            <div class="form-group">
+                <label for="mensaje">¿Qué programa te interesa?</label>
+                <textarea id="mensaje" rows="4" required placeholder="Cuéntanos la edad del alumno y qué horario te gustaría..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Solicitar Información</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Aquatix - Centro Acuático. Todos los derechos reservados. | Diseñado en Visual Studio</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
