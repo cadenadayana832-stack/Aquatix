@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | Aquatix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">Aquatix</div>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="registro.html">Crear Cuenta</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h2>Bienvenido</h2>
+            <p class="auth-subtitulo">Inicia sesión en tu cuenta Aquatix</p>
+
+            <form id="formLogin">
+                <div class="form-group">
+                    <label for="usuario">Usuario:</label>
+                    <input type="text" id="usuario" name="usuario" placeholder="Tu nombre de usuario" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="clave">Contraseña:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="clave" name="clave" placeholder="Ingresa tu contraseña" required autocomplete="current-password">
+                        <button type="button" class="toggle-pass" data-target="clave" aria-label="Mostrar contraseña">👁</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-auth">Iniciar Sesión</button>
+            </form>
+
+            <p id="respuesta" class="auth-msg" style="display:none;"></p>
+
+            <div class="auth-link">
+                ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Aquatix - Centro Acuático. Todos los derechos reservados. | Diseñado en Visual Studio</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Mostrar / ocultar contraseña
+        document.querySelectorAll(".toggle-pass").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const target = document.getElementById(btn.dataset.target);
+                const showing = target.type === "text";
+                target.type = showing ? "password" : "text";
+                btn.textContent = showing ? "👁" : "🙈";
+            });
+        });
+
+        document.getElementById("formLogin").addEventListener("submit", function(e) {
+            e.preventDefault();
+            let datos = new FormData();
+            datos.append("usuario", document.getElementById("usuario").value);
+            datos.append("clave",   document.getElementById("clave").value);
+
+            fetch("login.php", { method: "POST", body: datos })
+            .then(r => r.text())
+            .then(data => {
+                let resp = document.getElementById("respuesta");
+                resp.style.display = "block";
+                const partes = data.split("|");
+                const tipo = partes[0];
+                if(tipo === "exitoso"){
+                    const nombre = partes[1];
+                    const rol    = partes[2];
+                    resp.className = "auth-msg exito";
+                    resp.innerHTML = "¡Bienvenido " + nombre + "! Redirigiendo...";
+                    setTimeout(() => {
+                        window.location.href = (rol === "admin") ? "admin.php" : "reservas.php";
+                    }, 1200);
+                } else {
+                    resp.className = "auth-msg error";
+                    resp.innerHTML = partes[1] || data;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

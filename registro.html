@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Aquatix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">Aquatix</div>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="login.html">Iniciar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h2>Crear Cuenta</h2>
+            <p class="auth-subtitulo">Únete a la familia Aquatix</p>
+
+            <form id="formRegistro">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="usuario">Usuario:</label>
+                    <input type="text" id="usuario" name="usuario" placeholder="Ej: dcadena (distingue mayúsculas/minúsculas)" required minlength="4">
+                    <span id="usuarioMsg" class="match-msg"></span>
+                </div>
+                <div class="form-group">
+                    <label for="correo">Correo Electrónico:</label>
+                    <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="clave">Contraseña:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="clave" name="clave" placeholder="Mínimo 8 caracteres" required>
+                        <button type="button" class="toggle-pass" data-target="clave" aria-label="Mostrar contraseña">👁</button>
+                    </div>
+                    <!-- Indicador de fortaleza -->
+                    <div class="password-strength" id="strengthBar">
+                        <div class="strength-track">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <span id="strengthLabel"></span>
+                    </div>
+                    <ul class="password-rules" id="passwordRules">
+                        <li id="rule-len">✗ Mínimo 8 caracteres</li>
+                        <li id="rule-upper">✗ Al menos una mayúscula</li>
+                        <li id="rule-num">✗ Al menos un número</li>
+                        <li id="rule-sym">✗ Al menos un símbolo (!@#$...)</li>
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <label for="clave2">Confirmar Contraseña:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="clave2" placeholder="Repite tu contraseña" required>
+                        <button type="button" class="toggle-pass" data-target="clave2" aria-label="Mostrar contraseña">👁</button>
+                    </div>
+                    <span id="matchMsg" class="match-msg"></span>
+                </div>
+                <button type="submit" class="btn-auth" id="btnRegistro" disabled>Registrarme</button>
+            </form>
+
+            <p id="respuesta" class="auth-msg" style="display:none;"></p>
+
+            <div class="auth-link">
+                ¿Ya tienes cuenta? <a href="login.html">Inicia sesión aquí</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Aquatix - Centro Acuático. Todos los derechos reservados. | Diseñado en Visual Studio</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const claveInput  = document.getElementById("clave");
+        const clave2Input = document.getElementById("clave2");
+        const btnReg      = document.getElementById("btnRegistro");
+        const matchMsg    = document.getElementById("matchMsg");
+        const fill        = document.getElementById("strengthFill");
+        const label       = document.getElementById("strengthLabel");
+        const usuarioInput = document.getElementById("usuario");
+        const usuarioMsg   = document.getElementById("usuarioMsg");
+
+        usuarioInput.addEventListener("input", () => {
+            const val = usuarioInput.value;
+            const ok = /^[A-Za-z0-9_.]{4,}$/.test(val);
+            usuarioMsg.textContent = val === "" ? "" : (ok ? "✔ Formato válido" : "✗ Mínimo 4 caracteres: letras, números, _ o .");
+            usuarioMsg.style.color = ok ? "#2ecc71" : "#e74c3c";
+            validateForm();
+        });
+
+        function checkRule(id, passed){
+            const el = document.getElementById(id);
+            el.textContent = (passed ? "✔ " : "✗ ") + el.textContent.slice(2);
+            el.style.color = passed ? "#2ecc71" : "#e74c3c";
+        }
+
+        function evalPassword(val){
+            const len   = val.length >= 8;
+            const upper = /[A-Z]/.test(val);
+            const num   = /[0-9]/.test(val);
+            const sym   = /[\W_]/.test(val);
+
+            checkRule("rule-len",   len);
+            checkRule("rule-upper", upper);
+            checkRule("rule-num",   num);
+            checkRule("rule-sym",   sym);
+
+            const score = [len, upper, num, sym].filter(Boolean).length;
+            const levels = ["", "Muy débil", "Débil", "Aceptable", "Fuerte"];
+            const colors = ["", "#e74c3c", "#e67e22", "#f1c40f", "#2ecc71"];
+            fill.style.width   = (score * 25) + "%";
+            fill.style.background = colors[score];
+            label.textContent  = score > 0 ? levels[score] : "";
+
+            return len && upper && num && sym;
+        }
+
+        function validateForm(){
+            const ok  = evalPassword(claveInput.value);
+            const match = clave2Input.value === claveInput.value && clave2Input.value !== "";
+            const usuarioOk = /^[A-Za-z0-9_.]{4,}$/.test(usuarioInput.value);
+            matchMsg.textContent = clave2Input.value === ""
+                ? ""
+                : match ? "✔ Las contraseñas coinciden" : "✗ Las contraseñas no coinciden";
+            matchMsg.style.color = match ? "#2ecc71" : "#e74c3c";
+            btnReg.disabled = !(ok && match && usuarioOk);
+        }
+
+        claveInput.addEventListener("input",  validateForm);
+        clave2Input.addEventListener("input", validateForm);
+
+        // Mostrar / ocultar contraseña
+        document.querySelectorAll(".toggle-pass").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const target = document.getElementById(btn.dataset.target);
+                const showing = target.type === "text";
+                target.type = showing ? "password" : "text";
+                btn.textContent = showing ? "👁" : "🙈";
+            });
+        });
+
+        document.getElementById("formRegistro").addEventListener("submit", function(e) {
+            e.preventDefault();
+            let resp = document.getElementById("respuesta");
+
+            let datos = new FormData();
+            datos.append("nombre",  document.getElementById("nombre").value);
+            datos.append("usuario", usuarioInput.value);
+            datos.append("correo",  document.getElementById("correo").value);
+            datos.append("clave",   claveInput.value);
+
+            fetch("registro.php", { method: "POST", body: datos })
+            .then(r => r.text())
+            .then(data => {
+                resp.style.display = "block";
+                const [tipo, msg] = data.split("|");
+                if(tipo === "exitoso"){
+                    resp.className = "auth-msg exito";
+                    resp.innerHTML = msg;
+                    setTimeout(() => { window.location.href = "login.html"; }, 1500);
+                } else {
+                    resp.className = "auth-msg error";
+                    resp.innerHTML = msg || data;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
